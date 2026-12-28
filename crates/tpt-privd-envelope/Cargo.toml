@@ -6,7 +6,6 @@ rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
 repository.workspace = true
-homepage.workspace = true
 description = "Typed, versioned command envelope for tpt-privd — CBOR wire format"
 keywords = ["privd", "envelope", "cbor", "ipc", "daemon"]
 categories = ["encoding", "network-programming"]

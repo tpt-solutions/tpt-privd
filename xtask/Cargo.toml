@@ -6,7 +6,6 @@ rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
 repository.workspace = true
-homepage.workspace = true
 publish = false
 description = "Dev task runner: gates, config schema, publish order (I9)"
 keywords = ["xtask", "ci", "gates", "packaging", "tooling"]

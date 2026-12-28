@@ -6,7 +6,6 @@ rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
 repository.workspace = true
-homepage.workspace = true
 description = "Client library for sending commands to a tpt-privd daemon"
 keywords = ["privd", "client", "ipc", "unix"]
 categories = ["network-programming", "os"]

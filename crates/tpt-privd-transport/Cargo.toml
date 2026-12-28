@@ -6,7 +6,6 @@ rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
 repository.workspace = true
-homepage.workspace = true
 description = "Length-prefixed CBOR framing and Unix domain socket transport for tpt-privd"
 keywords = ["privd", "transport", "unix", "socket", "ipc"]
 categories = ["network-programming", "os"]
