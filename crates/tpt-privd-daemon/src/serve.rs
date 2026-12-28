@@ -153,7 +153,7 @@ pub fn serve_listener(
                     // Back off so a persistent error (EMFILE etc.) cannot
                     // busy-spin and flood logs.
                     std::thread::sleep(Duration::from_millis(
-                        100 * u32::from(consecutive_accept_errors.min(50)),
+                        100 * u64::from(consecutive_accept_errors.min(50)),
                     ));
                 }
                 continue;
