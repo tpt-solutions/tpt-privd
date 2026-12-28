@@ -1,7 +1,7 @@
 //! Unix domain socket listener setup and one-shot connection handling.
 
 use std::io;
-use std::os::unix::fs::PermissionsExt;
+use std::os::unix::fs::FileTypeExt;
 use std::os::unix::net::{UnixListener, UnixStream};
 use std::path::Path;
 
@@ -276,6 +276,7 @@ fn socket_answers(path: &Path) -> bool {
 mod tests {
     use super::*;
     use crate::frame::{read_frame, write_frame};
+    use std::os::unix::fs::PermissionsExt;
     use std::time::Duration;
 
     fn tmp_socket_path(name: &str) -> std::path::PathBuf {

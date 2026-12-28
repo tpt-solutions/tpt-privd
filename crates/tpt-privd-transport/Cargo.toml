@@ -19,7 +19,6 @@ all-features = true
 workspace = true
 
 [dependencies]
-tpt-privd-envelope.workspace = true
 serde.workspace = true
 thiserror.workspace = true
 
@@ -28,6 +27,7 @@ libc.workspace = true
 
 [dev-dependencies]
 criterion.workspace = true
+tpt-privd-envelope.workspace = true
 
 [[bench]]
 name = "frame"
