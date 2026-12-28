@@ -652,9 +652,9 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
 name = "nix"
-version = "0.29.0"
+version = "0.32.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "71e2746dc3a24dd78b3cfcb7be93368c6de9963d30f43a6a73998a9cf4b17b46"
+checksum = "77730ed34f01f4990cb2ea67fec715ecebc6fab9a6396cf83c5529b13f581bdc"
 dependencies = [
  "bitflags",
  "cfg-if",
@@ -984,9 +984,9 @@ dependencies = [
 
 [[package]]
 name = "seccompiler"
-version = "0.4.0"
+version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "345a3e4dddf721a478089d4697b83c6c0a8f5bf16086f6c13397e4534eb6e2e5"
+checksum = "a4ae55de56877481d112a559bbc12667635fdaf5e005712fd4e2b2fa50ffc884"
 dependencies = [
  "libc",
 ]
@@ -1250,6 +1250,7 @@ name = "tpt-l-caps-drop"
 version = "0.1.0"
 dependencies = [
  "caps",
+ "libc",
  "thiserror 2.0.21",
 ]
 
@@ -1274,6 +1275,7 @@ name = "tpt-l-landlock-highlevel"
 version = "0.1.0"
 dependencies = [
  "landlock",
+ "libc",
  "thiserror 2.0.21",
 ]
 
@@ -1384,7 +1386,6 @@ version = "0.1.0"
 dependencies = [
  "criterion",
  "libc",
- "serde",
  "thiserror 2.0.21",
  "tpt-privd-envelope",
 ]
