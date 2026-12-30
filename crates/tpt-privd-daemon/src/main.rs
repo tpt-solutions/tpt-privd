@@ -6,7 +6,7 @@ use std::process::ExitCode;
 use clap::{Parser, Subcommand};
 
 #[cfg(unix)]
-use tpt_privd_daemon::{Config, run_from_config};
+use tpt_privd_daemon::run_from_config;
 
 /// Privileged command daemon for tpt-privd.
 ///

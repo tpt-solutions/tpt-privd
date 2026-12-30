@@ -195,8 +195,9 @@ fn multiple_sequential_one_shot_connections() {
     let key_path = env.key();
 
     // Single long-lived server thread accepting 3 connections.
+    let thread_socket = socket.clone();
     let server = std::thread::spawn(move || {
-        let sock_cfg = tpt_privd_transport::SocketConfig::new(&socket).with_mode(0o600);
+        let sock_cfg = tpt_privd_transport::SocketConfig::new(&thread_socket).with_mode(0o600);
         let listener = tpt_privd_transport::bind_listener(&sock_cfg).unwrap();
         let mut audit = AuditLog::open(&audit_path, &key_path).unwrap();
         let executor = MockExecutor::new();
@@ -258,8 +259,9 @@ fn hostile_oversized_frame_dropped_without_reply() {
     let audit_path = env.audit();
     let key_path = env.key();
 
+    let thread_socket = socket.clone();
     let server = std::thread::spawn(move || {
-        let sock_cfg = tpt_privd_transport::SocketConfig::new(&socket).with_mode(0o600);
+        let sock_cfg = tpt_privd_transport::SocketConfig::new(&thread_socket).with_mode(0o600);
         let listener = tpt_privd_transport::bind_listener(&sock_cfg).unwrap();
         let mut audit = AuditLog::open(&audit_path, &key_path).unwrap();
         let executor = MockExecutor::new();
@@ -296,8 +298,9 @@ fn malformed_cbor_frame_dropped_and_not_audited() {
     let audit_path = env.audit();
     let key_path = env.key();
 
+    let thread_socket = socket.clone();
     let server = std::thread::spawn(move || {
-        let sock_cfg = tpt_privd_transport::SocketConfig::new(&socket).with_mode(0o600);
+        let sock_cfg = tpt_privd_transport::SocketConfig::new(&thread_socket).with_mode(0o600);
         let listener = tpt_privd_transport::bind_listener(&sock_cfg).unwrap();
         let mut audit = AuditLog::open(&audit_path, &key_path).unwrap();
         let executor = MockExecutor::new();
@@ -335,8 +338,9 @@ fn peer_uid_recorded_in_audit() {
     let audit_path = env.audit();
     let key_path = env.key();
 
+    let thread_socket = socket.clone();
     let server = std::thread::spawn(move || {
-        let sock_cfg = tpt_privd_transport::SocketConfig::new(&socket).with_mode(0o600);
+        let sock_cfg = tpt_privd_transport::SocketConfig::new(&thread_socket).with_mode(0o600);
         let listener = tpt_privd_transport::bind_listener(&sock_cfg).unwrap();
         let mut audit = AuditLog::open(&audit_path, &key_path).unwrap();
         let executor = MockExecutor::new();
