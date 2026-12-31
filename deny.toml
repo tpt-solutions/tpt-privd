@@ -5,7 +5,12 @@
 [advisories]
 version = 2
 yanked = "warn"
-ignore = []
+ignore = [
+    # chrono is unmaintained, with no safe upgrade. It reaches us only via
+    # opentelemetry-stdout 0.27 (optional `otel` feature, used in metrics.rs). Upgrading means moving the whole OpenTelemetry stack,
+    # which is tracked separately. Remove this entry when that lands.
+    { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained; only via optional opentelemetry-stdout 0.27. No safe upgrade available." },
+]
 
 [licenses]
 version = 2

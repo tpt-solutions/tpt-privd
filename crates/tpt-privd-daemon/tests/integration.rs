@@ -54,16 +54,6 @@ impl Drop for TempEnv {
     }
 }
 
-fn default_config(env: &TempEnv) -> Config {
-    Config {
-        socket_path: env.socket(),
-        socket_mode: 0o600,
-        audit_log_path: env.audit(),
-        audit_key_path: env.key(),
-        ..Config::default()
-    }
-}
-
 /// Spin a one-shot server on a thread for a single connection, run `client`
 /// against it, join, return.
 fn with_one_shot_server<R>(env: &TempEnv, allowed_custom: &[u32], client: impl FnOnce() -> R) -> R {

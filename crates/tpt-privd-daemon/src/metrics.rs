@@ -41,10 +41,11 @@ pub fn init_tracing() {
 #[cfg(all(feature = "otel", unix))]
 fn init_otel_layered(filter: tracing_subscriber::EnvFilter) {
     use opentelemetry::trace::TracerProvider as _;
-    use opentelemetry_sdk::trace::SdkTracerProvider;
+    use opentelemetry_sdk::trace::TracerProvider;
     use tracing_subscriber::layer::SubscriberExt as _;
+    use tracing_subscriber::util::SubscriberInitExt as _;
 
-    let provider = SdkTracerProvider::builder()
+    let provider = TracerProvider::builder()
         .with_simple_exporter(opentelemetry_stdout::SpanExporter::default())
         .build();
     let tracer = provider.tracer("tpt-privd");

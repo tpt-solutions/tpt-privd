@@ -2,8 +2,8 @@ name: Fuzz
 
 on:
   schedule:
-    # Daily at 06:17 UTC — C5 optional scheduled fuzz.
-    - cron: "17 6 * * *"
+    # Weekly, Mondays at 06:17 UTC — C5 optional scheduled fuzz.
+    - cron: "17 6 * * 1"
   workflow_dispatch:
 
 env:

@@ -133,7 +133,7 @@ fn main() {
     let r = call(&config.socket_path, &denied).expect("call");
     match r.outcome {
         Ok(_) => panic!("policy should have denied"),
-        Err(e) => println!("denied → {} — {}", e.code, e.message),
+        Err(e) => println!("denied → {:?} — {}", e.code, e.message),
     }
 
     // Offline audit verify.
